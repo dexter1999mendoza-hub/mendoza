@@ -1,1 +1,220 @@
-<!DOCTYPE html> <html lang="it"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"> <meta name="apple-mobile-web-app-capable" content="yes"> <meta name="theme-color" content="#F5F1EB"> <title>Mendoza - Guida per gli Ospiti</title> <style> *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F5F1EB;color:#2C2824;-webkit-font-smoothing:antialiased} .wrap{max-width:520px;margin:0 auto;padding:0 16px} .langs{display:flex;justify-content:center;gap:8px;padding:32px 16px 20px;flex-wrap:wrap} .lbtn{padding:8px 16px;border-radius:20px;border:2px solid transparent;background:#EDE8E0;color:#7A7168;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit} .lbtn.on{border-color:#B8926A;background:#fff;color:#9A7A58} .hdr{text-align:center;padding:0 16px 28px} .line{width:40px;height:1px;background:#B8926A;margin:0 auto 18px} .hdr h1{font-size:40px;font-weight:300;letter-spacing:6px;text-transform:uppercase;font-family:Georgia,serif} .hdr .sub{font-size:14px;font-style:italic;color:#7A7168;letter-spacing:2px;margin-top:6px;font-family:Georgia,serif} .hdr .loc{font-size:12px;color:#9A9188;margin-top:10px} .msg{text-align:center;padding:0 20px 32px;font-size:15px;color:#7A7168;line-height:1.75;font-weight:300} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:40px} @media(min-width:500px){.grid{grid-template-columns:repeat(4,1fr)}} @media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}} .card{background:#EDE8E0;border-radius:18px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:2px solid transparent;transition:all .2s} .card:hover{border-color:#B8926A;background:#E8E2D8;transform:translateY(-2px)} .card:active{transform:scale(.94)} .card svg{width:30px;height:30px;stroke:#2C2824;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round} .card span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;text-align:center;padding:0 4px} .ft{text-align:center;padding:16px 0 40px} .ft .brand{font-size:16px;letter-spacing:3px;text-transform:uppercase;font-family:Georgia,serif;margin-bottom:4px} .ft .loc2{font-size:12px;color:#9A9188} .overlay{display:none;position:fixed;inset:0;background:rgba(44,40,36,.55);z-index:99} .overlay.show{display:block} .modal{display:none;position:fixed;bottom:0;left:0;right:0;max-height:88vh;background:#FEFDFB;border-radius:24px 24px 0 0;z-index:100;flex-direction:column} .modal.show{display:flex} .modal-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1} .mhandle{width:36px;height:4px;background:#DDD8CE;border-radius:2px;margin:12px auto 0;flex-shrink:0} .mhdr{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #EDE8E0;flex-shrink:0;background:#FEFDFB} .micon{width:44px;height:44px;border-radius:50%;background:#EDE8E0;display:flex;align-items:center;justify-content:center;flex-shrink:0} .micon svg{width:22px;height:22px;stroke:#9A7A58;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round} .mhdr h2{font-size:19px;font-weight:400;flex:1;font-family:Georgia,serif} .mclose{width:36px;height:36px;border-radius:50%;background:#EDE8E0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0} .mclose svg{width:16px;height:16px;stroke:#2C2824;stroke-width:2.5;fill:none;stroke-linecap:round} .mbody{padding:20px 20px 40px} .mbody .txt{font-size:15px;line-height:1.8;font-weight:300;margin-bottom:14px} .mbody .row{display:flex;flex-direction:column;padding:13px 0;border-bottom:1px solid #EDE8E0} .mbody .rlbl{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#9A9188;font-weight:600} .mbody .rval{font-size:16px;margin-top:3px} .mbody .cpbtn{cursor:pointer} .mbody .item{font-size:14px;line-height:1.75;font-weight:300;padding:5px 0} .mbody .cta{display:flex;align-items:center;justify-content:center;padding:15px;background:#B8926A;color:#fff;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;margin-top:18px} .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#2C2824;color:#fff;padding:10px 22px;border-radius:24px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none} .toast.show{opacity:1} @media(min-width:700px){ .modal{max-width:480px;left:50%;right:auto;margin-left:-240px;border-radius:24px;bottom:40px;max-height:80vh} } </style> </head> <body> <div class="langs" id="langs"></div> <div class="hdr"> <div class="line"></div> <h1>Mendoza</h1> <div class="sub" id="sub"></div> <div class="loc">Roma, Italia</div> </div> <div class="wrap"> <div class="msg" id="msg"></div> <div class="grid" id="grid"></div> </div> <div class="ft"> <div class="line"></div> <div class="brand">Mendoza</div> <div class="loc2">Roma, Italia</div> </div> <div class="overlay" id="ov" onclick="closeM()"></div> <div class="modal" id="mo"> <div class="mhandle"></div> <div class="mhdr"> <div class="micon" id="mi"></div> <h2 id="mt"></h2> <button class="mclose" onclick="closeM()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button> </div> <div class="modal-scroll"> <div class="mbody" id="mb"></div> </div> </div> <div class="toast" id="toast"></div> <script> var IC={ welcome:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>', checkin:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', location:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>', rules:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', transport:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 12h18"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>', amenities:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', restaurants:'<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>', bars:'<path d="M8 22h8"/><path d="M12 11v11"/><path d="M19.5 2L12 11 4.5 2z"/>', shopping:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>', emergency:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>', checkout:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>', contacts:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>' }; function svg(k){return’<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">’+IC[k]+’</svg>’;} var SK=[‘welcome’,‘checkin’,‘location’,‘wifi’,‘rules’,‘transport’,‘amenities’,‘info’,‘restaurants’,‘bars’,‘shopping’,‘emergency’,‘checkout’,‘contacts’]; var LN=[{c:‘it’,f:‘IT’},{c:‘en’,f:‘EN’},{c:‘fr’,f:‘FR’},{c:‘es’,f:‘ES’},{c:‘de’,f:‘DE’}]; var D={ it:{sub:“Rilassati e goditi il soggiorno”,msg:“Benvenuto a Mendoza! Tutto cio di cui hai bisogno per un soggiorno perfetto e qui.”,cp:“Copiato!”, lb:{welcome:“Benvenuto”,checkin:“Check-in”,location:“Posizione”,wifi:“WiFi”,rules:“Regole”,transport:“Trasporti”,amenities:“Servizi”,info:“Info”,restaurants:“Ristoranti”,bars:“Bar”,shopping:“Shopping”,emergency:“Emergenze”,checkout:“Check-out”,contacts:“Contatti”}, ct:{ welcome:[{t:“p”,v:“Benvenuto a <b>Mendoza</b>! Siamo felicissimi di ospitarti nel cuore di Roma. Sentiti come a casa tua!”}], checkin:[{t:“r”,l:“Check-in”,v:“Dalle ore 14:00”},{t:“r”,l:“Check-out”,v:“Entro le ore 11:00”},{t:“r”,l:“Self check-in”,v:“Codice serratura inviato il giorno dell arrivo”}], location:[{t:“p”,v:“Posizione strategica a Roma, vicino alle principali attrazioni.”},{t:“a”,l:“Apri in Google Maps”,u:“https://maps.google.com/?q=Roma,Italia”}], wifi:[{t:“c”,l:“Nome rete”,v:“dajeroma”},{t:“c”,l:“Password”,v:“123456”}], rules:[{t:“i”,v:“Silenzio dalle 22:00 alle 8:00”},{t:“i”,v:“Vietato fumare all interno”},{t:“i”,v:“Animali non ammessi”},{t:“i”,v:“Differenziare i rifiuti”},{t:“i”,v:“Chiudere sempre a chiave”},{t:“i”,v:“Rispettare il numero di ospiti”}], transport:[{t:“i”,v:“Metro Linee A e B”},{t:“i”,v:“Autobus ATAC”},{t:“i”,v:“Taxi 060609”},{t:“i”,v:“Monopattini Lime Bird Dott”},{t:“i”,v:“Car sharing Enjoy ShareNow”}], amenities:[{t:“i”,v:“Biancheria e asciugamani”},{t:“i”,v:“Kit di cortesia”},{t:“i”,v:“Macchina del caffe”},{t:“i”,v:“Cucina attrezzata”},{t:“i”,v:“Smart TV con Netflix”},{t:“i”,v:“Aria condizionata”},{t:“i”,v:“Culla su richiesta”}], info:[{t:“i”,v:“Carte accettate ovunque”},{t:“i”,v:“Acqua del rubinetto potabile”},{t:“i”,v:“Prese tipo L”},{t:“i”,v:“Fuso orario CET”},{t:“i”,v:“Valuta Euro”}], restaurants:[{t:“i”,v:“Trattoria tipica romana”},{t:“i”,v:“Pizzeria al taglio e tonda”},{t:“i”,v:“Healthy spot vegano”},{t:“i”,v:“Gelateria artigianale”},{t:“i”,v:“Bar con ottimo espresso”}], bars:[{t:“i”,v:“Trastevere bohemien”},{t:“i”,v:“Monti cocktail bar”},{t:“i”,v:“Testaccio club e live”},{t:“i”,v:“Centro Storico aperitivo”}], shopping:[{t:“i”,v:“Via del Corso brand internazionali”},{t:“i”,v:“Via Condotti lusso”},{t:“i”,v:“Mercati rionali”},{t:“i”,v:“Via dei Coronari antiquariato”}], emergency:[{t:“p”,v:“In caso di emergenza contattaci subito.”},{t:“r”,l:“Emergenze”,v:“112”},{t:“r”,l:“Polizia”,v:“113”},{t:“r”,l:“Ambulanza”,v:“118”},{t:“r”,l:“Vigili del Fuoco”,v:“115”}], checkout:[{t:“r”,l:“Orario”,v:“Entro le 11:00”},{t:“i”,v:“Gettare i rifiuti”},{t:“i”,v:“Lavare i piatti”},{t:“i”,v:“Chiavi sul tavolo”},{t:“i”,v:“Spegnere luci e AC”},{t:“i”,v:“Chiudere porte e finestre”}], contacts:[{t:“r”,l:“Host”,v:“Mendoza”},{t:“c”,l:“Telefono”,v:“389 282 6301”},{t:“c”,l:“WhatsApp”,v:“389 282 6301”},{t:“a”,l:“Invia messaggio WhatsApp”,u:“https://wa.me/393892826301”}] }}, en:{sub:“Relax and enjoy your stay”,msg:“Welcome to Mendoza! Everything you need for a perfect stay is right here.”,cp:“Copied!”, lb:{welcome:“Welcome”,checkin:“Check-in”,location:“Location”,wifi:“WiFi”,rules:“Rules”,transport:“Transport”,amenities:“Amenities”,info:“Info”,restaurants:“Restaurants”,bars:“Bars”,shopping:“Shopping”,emergency:“Emergency”,checkout:“Check-out”,contacts:“Contacts”}, ct:{ welcome:[{t:“p”,v:“Welcome to <b>Mendoza</b>! We are thrilled to host you in the heart of Rome. Make yourself at home!”}], checkin:[{t:“r”,l:“Check-in”,v:“From 2:00 PM”},{t:“r”,l:“Check-out”,v:“By 11:00 AM”},{t:“r”,l:“Self check-in”,v:“Lock code sent on arrival day”}], location:[{t:“p”,v:“Great location in Rome, close to all attractions.”},{t:“a”,l:“Open Google Maps”,u:“https://maps.google.com/?q=Roma,Italia”}], wifi:[{t:“c”,l:“Network”,v:“dajeroma”},{t:“c”,l:“Password”,v:“123456”}], rules:[{t:“i”,v:“Quiet hours 10 PM to 8 AM”},{t:“i”,v:“No smoking indoors”},{t:“i”,v:“No pets”},{t:“i”,v:“Separate recycling”},{t:“i”,v:“Always lock the door”},{t:“i”,v:“Respect max guests”}], transport:[{t:“i”,v:“Metro Lines A and B”},{t:“i”,v:“Bus ATAC”},{t:“i”,v:“Taxi 060609”},{t:“i”,v:“Scooters Lime Bird Dott”},{t:“i”,v:“Car sharing Enjoy ShareNow”}], amenities:[{t:“i”,v:“Bed linens and towels”},{t:“i”,v:“Bathroom kit”},{t:“i”,v:“Coffee machine”},{t:“i”,v:“Full kitchen”},{t:“i”,v:“Smart TV Netflix”},{t:“i”,v:“AC and heating”},{t:“i”,v:“Crib on request”}], info:[{t:“i”,v:“Cards accepted everywhere”},{t:“i”,v:“Tap water drinkable”},{t:“i”,v:“Type L plugs”},{t:“i”,v:“CET timezone”},{t:“i”,v:“Euro currency”}], restaurants:[{t:“i”,v:“Traditional trattoria”},{t:“i”,v:“Roman pizzeria”},{t:“i”,v:“Healthy vegan spot”},{t:“i”,v:“Artisan gelato”},{t:“i”,v:“Great espresso cafe”}], bars:[{t:“i”,v:“Trastevere bohemian”},{t:“i”,v:“Monti cocktail bars”},{t:“i”,v:“Testaccio clubs live”},{t:“i”,v:“Centro Storico aperitivo”}], shopping:[{t:“i”,v:“Via del Corso brands”},{t:“i”,v:“Via Condotti luxury”},{t:“i”,v:“Local markets”},{t:“i”,v:“Via dei Coronari antiques”}], emergency:[{t:“r”,l:“Emergency”,v:“112”},{t:“r”,l:“Police”,v:“113”},{t:“r”,l:“Ambulance”,v:“118”},{t:“r”,l:“Fire Dept”,v:“115”}], checkout:[{t:“r”,l:“Time”,v:“By 11:00 AM”},{t:“i”,v:“Take out trash”},{t:“i”,v:“Wash dishes”},{t:“i”,v:“Keys on table”},{t:“i”,v:“Lights and AC off”},{t:“i”,v:“Close doors and windows”}], contacts:[{t:“r”,l:“Host”,v:“Mendoza”},{t:“c”,l:“Phone”,v:“389 282 6301”},{t:“c”,l:“WhatsApp”,v:“389 282 6301”},{t:“a”,l:“Send WhatsApp message”,u:“https://wa.me/393892826301”}] }} }; var lang=‘it’; function init(){ var lc=document.getElementById(‘langs’); lc.innerHTML=’’; LN.forEach(function(l){ var b=document.createElement(‘button’); b.className=‘lbtn’+(l.c===lang?’ on’:’’); b.textContent=l.f; b.setAttribute(‘data-l’,l.c); b.onclick=function(){lang=this.getAttribute(‘data-l’);closeM();init();}; lc.appendChild(b); }); var d=D[lang]||D[‘it’]; document.getElementById(‘sub’).textContent=d.sub; document.getElementById(‘msg’).textContent=d.msg; var g=document.getElementById(‘grid’); g.innerHTML=’’; SK.forEach(function(k){ var c=document.createElement(‘div’); c.className=‘card’; c.innerHTML=svg(k)+’<span>’+d.lb[k]+’</span>’; c.onclick=function(){openM(k);}; g.appendChild(c); }); } function openM(k){ var d=D[lang]||D[‘it’]; document.getElementById(‘mi’).innerHTML=svg(k); document.getElementById(‘mt’).textContent=d.lb[k]; var items=d.ct[k]||[]; var h=’’; items.forEach(function(x){ if(x.t===‘p’) h+=’<div class="txt">’+x.v+’</div>’; else if(x.t===‘r’) h+=’<div class="row"><span class="rlbl">’+x.l+’</span><span class="rval">’+x.v+’</span></div>’; else if(x.t===‘c’) h+=’<div class="row"><span class="rlbl">’+x.l+’</span><span class="rval cpbtn" onclick="cp(\''+x.v+'\')">’+x.v+’ [copia]</span></div>’; else if(x.t===‘i’) h+=’<div class="item">- ‘+x.v+’</div>’; else if(x.t===‘a’) h+=’<a class="cta" href="'+x.u+'" target="_blank">’+x.l+’</a>’; }); document.getElementById(‘mb’).innerHTML=h; document.getElementById(‘ov’).className=‘overlay show’; document.getElementById(‘mo’).className=‘modal show’; document.body.style.overflow=‘hidden’; } function closeM(){ document.getElementById(‘ov’).className=‘overlay’; document.getElementById(‘mo’).className=‘modal’; document.body.style.overflow=’’; } function cp(v){ if(navigator.clipboard){ navigator.clipboard.writeText(v); } else { var t=document.createElement(‘textarea’); t.value=v; document.body.appendChild(t); t.select(); document.execCommand(‘copy’); document.body.removeChild(t); } var to=document.getElementById(‘toast’); to.textContent=D[lang].cp; to.className=‘toast show’; setTimeout(function(){to.className=‘toast’;},1500); } var sy=0; document.getElementById(‘mo’).addEventListener(‘touchstart’,function(e){sy=e.touches[0].clientY;},{passive:true}); document.getElementById(‘mo’).addEventListener(‘touchend’,function(e){if(e.changedTouches[0].clientY-sy>80)closeM();}); document.addEventListener(‘keydown’,function(e){if(e.key===‘Escape’)closeM();}); init(); </script> </body> </html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F1EB">
+<title>Mendoza - Guida per gli Ospiti</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F5F1EB;color:#2C2824;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.langs{display:flex;justify-content:center;gap:8px;padding:32px 16px 20px;flex-wrap:wrap}
+.lbtn{padding:8px 16px;border-radius:20px;border:2px solid transparent;background:#EDE8E0;color:#7A7168;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.lbtn.on{border-color:#B8926A;background:#fff;color:#9A7A58}
+.hdr{text-align:center;padding:0 16px 28px}
+.line{width:40px;height:1px;background:#B8926A;margin:0 auto 18px}
+.hdr h1{font-size:40px;font-weight:300;letter-spacing:6px;text-transform:uppercase;font-family:Georgia,serif}
+.hdr .sub{font-size:14px;font-style:italic;color:#7A7168;letter-spacing:2px;margin-top:6px;font-family:Georgia,serif}
+.hdr .loc{font-size:12px;color:#9A9188;margin-top:10px}
+.msg{text-align:center;padding:0 20px 32px;font-size:15px;color:#7A7168;line-height:1.75;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:40px}
+@media(min-width:500px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{background:#EDE8E0;border-radius:18px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.card:hover{border-color:#B8926A;background:#E8E2D8;transform:translateY(-2px)}
+.card:active{transform:scale(.94)}
+.card svg{width:30px;height:30px;stroke:#2C2824;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;text-align:center;padding:0 4px}
+.ft{text-align:center;padding:16px 0 40px}
+.ft .brand{font-size:16px;letter-spacing:3px;text-transform:uppercase;font-family:Georgia,serif;margin-bottom:4px}
+.ft .loc2{font-size:12px;color:#9A9188}
+.overlay{display:none;position:fixed;inset:0;background:rgba(44,40,36,.55);z-index:99}
+.overlay.show{display:block}
+.modal{display:none;position:fixed;bottom:0;left:0;right:0;max-height:88vh;background:#FEFDFB;border-radius:24px 24px 0 0;z-index:100;flex-direction:column}
+.modal.show{display:flex}
+.modal-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.mhandle{width:36px;height:4px;background:#DDD8CE;border-radius:2px;margin:12px auto 0;flex-shrink:0}
+.mhdr{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #EDE8E0;flex-shrink:0;background:#FEFDFB}
+.micon{width:44px;height:44px;border-radius:50%;background:#EDE8E0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.micon svg{width:22px;height:22px;stroke:#9A7A58;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mhdr h2{font-size:19px;font-weight:400;flex:1;font-family:Georgia,serif}
+.mclose{width:36px;height:36px;border-radius:50%;background:#EDE8E0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mclose svg{width:16px;height:16px;stroke:#2C2824;stroke-width:2.5;fill:none;stroke-linecap:round}
+.mbody{padding:20px 20px 40px}
+.mbody .txt{font-size:15px;line-height:1.8;font-weight:300;margin-bottom:14px}
+.mbody .row{display:flex;flex-direction:column;padding:13px 0;border-bottom:1px solid #EDE8E0}
+.mbody .rlbl{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#9A9188;font-weight:600}
+.mbody .rval{font-size:16px;margin-top:3px}
+.mbody .cpbtn{cursor:pointer}
+.mbody .item{font-size:14px;line-height:1.75;font-weight:300;padding:5px 0}
+.mbody .cta{display:flex;align-items:center;justify-content:center;padding:15px;background:#B8926A;color:#fff;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;margin-top:18px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#2C2824;color:#fff;padding:10px 22px;border-radius:24px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media(min-width:700px){
+.modal{max-width:480px;left:50%;right:auto;margin-left:-240px;border-radius:24px;bottom:40px;max-height:80vh}
+}
+</style>
+</head>
+<body>
+<div class="langs" id="langs"></div>
+<div class="hdr">
+<div class="line"></div>
+<h1>Mendoza</h1>
+<div class="sub" id="sub"></div>
+<div class="loc">Roma, Italia</div>
+</div>
+<div class="wrap">
+<div class="msg" id="msg"></div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="ft">
+<div class="line"></div>
+<div class="brand">Mendoza</div>
+<div class="loc2">Roma, Italia</div>
+</div>
+<div class="overlay" id="ov" onclick="closeM()"></div>
+<div class="modal" id="mo">
+<div class="mhandle"></div>
+<div class="mhdr">
+<div class="micon" id="mi"></div>
+<h2 id="mt"></h2>
+<button class="mclose" onclick="closeM()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</div>
+<div class="modal-scroll">
+<div class="mbody" id="mb"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var IC={
+welcome:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+checkin:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+location:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+rules:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+transport:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 12h18"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>',
+amenities:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+restaurants:'<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+bars:'<path d="M8 22h8"/><path d="M12 11v11"/><path d="M19.5 2L12 11 4.5 2z"/>',
+shopping:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+emergency:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+checkout:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+contacts:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.21 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>'
+};
+function svg(k){return’<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">’+IC[k]+’</svg>’;}
+var SK=[‘welcome’,‘checkin’,‘location’,‘wifi’,‘rules’,‘transport’,‘amenities’,‘info’,‘restaurants’,‘bars’,‘shopping’,‘emergency’,‘checkout’,‘contacts’];
+var LN=[{c:‘it’,f:‘IT’},{c:‘en’,f:‘EN’},{c:‘fr’,f:‘FR’},{c:‘es’,f:‘ES’},{c:‘de’,f:‘DE’}];
+var D={
+it:{sub:“Rilassati e goditi il soggiorno”,msg:“Benvenuto a Mendoza! Tutto cio di cui hai bisogno per un soggiorno perfetto e qui.”,cp:“Copiato!”,
+lb:{welcome:“Benvenuto”,checkin:“Check-in”,location:“Posizione”,wifi:“WiFi”,rules:“Regole”,transport:“Trasporti”,amenities:“Servizi”,info:“Info”,restaurants:“Ristoranti”,bars:“Bar”,shopping:“Shopping”,emergency:“Emergenze”,checkout:“Check-out”,contacts:“Contatti”},
+ct:{
+welcome:[{t:“p”,v:“Benvenuto a <b>Mendoza</b>! Siamo felicissimi di ospitarti nel cuore di Roma. Sentiti come a casa tua!”}],
+checkin:[{t:“r”,l:“Check-in”,v:“Dalle ore 14:00”},{t:“r”,l:“Check-out”,v:“Entro le ore 11:00”},{t:“r”,l:“Self check-in”,v:“Codice serratura inviato il giorno dell arrivo”}],
+location:[{t:“p”,v:“Posizione strategica a Roma, vicino alle principali attrazioni.”},{t:“a”,l:“Apri in Google Maps”,u:“https://maps.google.com/?q=Roma,Italia”}],
+wifi:[{t:“c”,l:“Nome rete”,v:“dajeroma”},{t:“c”,l:“Password”,v:“123456”}],
+rules:[{t:“i”,v:“Silenzio dalle 22:00 alle 8:00”},{t:“i”,v:“Vietato fumare all interno”},{t:“i”,v:“Animali non ammessi”},{t:“i”,v:“Differenziare i rifiuti”},{t:“i”,v:“Chiudere sempre a chiave”},{t:“i”,v:“Rispettare il numero di ospiti”}],
+transport:[{t:“i”,v:“Metro Linee A e B”},{t:“i”,v:“Autobus ATAC”},{t:“i”,v:“Taxi 060609”},{t:“i”,v:“Monopattini Lime Bird Dott”},{t:“i”,v:“Car sharing Enjoy ShareNow”}],
+amenities:[{t:“i”,v:“Biancheria e asciugamani”},{t:“i”,v:“Kit di cortesia”},{t:“i”,v:“Macchina del caffe”},{t:“i”,v:“Cucina attrezzata”},{t:“i”,v:“Smart TV con Netflix”},{t:“i”,v:“Aria condizionata”},{t:“i”,v:“Culla su richiesta”}],
+info:[{t:“i”,v:“Carte accettate ovunque”},{t:“i”,v:“Acqua del rubinetto potabile”},{t:“i”,v:“Prese tipo L”},{t:“i”,v:“Fuso orario CET”},{t:“i”,v:“Valuta Euro”}],
+restaurants:[{t:“i”,v:“Trattoria tipica romana”},{t:“i”,v:“Pizzeria al taglio e tonda”},{t:“i”,v:“Healthy spot vegano”},{t:“i”,v:“Gelateria artigianale”},{t:“i”,v:“Bar con ottimo espresso”}],
+bars:[{t:“i”,v:“Trastevere bohemien”},{t:“i”,v:“Monti cocktail bar”},{t:“i”,v:“Testaccio club e live”},{t:“i”,v:“Centro Storico aperitivo”}],
+shopping:[{t:“i”,v:“Via del Corso brand internazionali”},{t:“i”,v:“Via Condotti lusso”},{t:“i”,v:“Mercati rionali”},{t:“i”,v:“Via dei Coronari antiquariato”}],
+emergency:[{t:“p”,v:“In caso di emergenza contattaci subito.”},{t:“r”,l:“Emergenze”,v:“112”},{t:“r”,l:“Polizia”,v:“113”},{t:“r”,l:“Ambulanza”,v:“118”},{t:“r”,l:“Vigili del Fuoco”,v:“115”}],
+checkout:[{t:“r”,l:“Orario”,v:“Entro le 11:00”},{t:“i”,v:“Gettare i rifiuti”},{t:“i”,v:“Lavare i piatti”},{t:“i”,v:“Chiavi sul tavolo”},{t:“i”,v:“Spegnere luci e AC”},{t:“i”,v:“Chiudere porte e finestre”}],
+contacts:[{t:“r”,l:“Host”,v:“Mendoza”},{t:“c”,l:“Telefono”,v:“389 282 6301”},{t:“c”,l:“WhatsApp”,v:“389 282 6301”},{t:“a”,l:“Invia messaggio WhatsApp”,u:“https://wa.me/393892826301”}]
+}},
+en:{sub:“Relax and enjoy your stay”,msg:“Welcome to Mendoza! Everything you need for a perfect stay is right here.”,cp:“Copied!”,
+lb:{welcome:“Welcome”,checkin:“Check-in”,location:“Location”,wifi:“WiFi”,rules:“Rules”,transport:“Transport”,amenities:“Amenities”,info:“Info”,restaurants:“Restaurants”,bars:“Bars”,shopping:“Shopping”,emergency:“Emergency”,checkout:“Check-out”,contacts:“Contacts”},
+ct:{
+welcome:[{t:“p”,v:“Welcome to <b>Mendoza</b>! We are thrilled to host you in the heart of Rome. Make yourself at home!”}],
+checkin:[{t:“r”,l:“Check-in”,v:“From 2:00 PM”},{t:“r”,l:“Check-out”,v:“By 11:00 AM”},{t:“r”,l:“Self check-in”,v:“Lock code sent on arrival day”}],
+location:[{t:“p”,v:“Great location in Rome, close to all attractions.”},{t:“a”,l:“Open Google Maps”,u:“https://maps.google.com/?q=Roma,Italia”}],
+wifi:[{t:“c”,l:“Network”,v:“dajeroma”},{t:“c”,l:“Password”,v:“123456”}],
+rules:[{t:“i”,v:“Quiet hours 10 PM to 8 AM”},{t:“i”,v:“No smoking indoors”},{t:“i”,v:“No pets”},{t:“i”,v:“Separate recycling”},{t:“i”,v:“Always lock the door”},{t:“i”,v:“Respect max guests”}],
+transport:[{t:“i”,v:“Metro Lines A and B”},{t:“i”,v:“Bus ATAC”},{t:“i”,v:“Taxi 060609”},{t:“i”,v:“Scooters Lime Bird Dott”},{t:“i”,v:“Car sharing Enjoy ShareNow”}],
+amenities:[{t:“i”,v:“Bed linens and towels”},{t:“i”,v:“Bathroom kit”},{t:“i”,v:“Coffee machine”},{t:“i”,v:“Full kitchen”},{t:“i”,v:“Smart TV Netflix”},{t:“i”,v:“AC and heating”},{t:“i”,v:“Crib on request”}],
+info:[{t:“i”,v:“Cards accepted everywhere”},{t:“i”,v:“Tap water drinkable”},{t:“i”,v:“Type L plugs”},{t:“i”,v:“CET timezone”},{t:“i”,v:“Euro currency”}],
+restaurants:[{t:“i”,v:“Traditional trattoria”},{t:“i”,v:“Roman pizzeria”},{t:“i”,v:“Healthy vegan spot”},{t:“i”,v:“Artisan gelato”},{t:“i”,v:“Great espresso cafe”}],
+bars:[{t:“i”,v:“Trastevere bohemian”},{t:“i”,v:“Monti cocktail bars”},{t:“i”,v:“Testaccio clubs live”},{t:“i”,v:“Centro Storico aperitivo”}],
+shopping:[{t:“i”,v:“Via del Corso brands”},{t:“i”,v:“Via Condotti luxury”},{t:“i”,v:“Local markets”},{t:“i”,v:“Via dei Coronari antiques”}],
+emergency:[{t:“r”,l:“Emergency”,v:“112”},{t:“r”,l:“Police”,v:“113”},{t:“r”,l:“Ambulance”,v:“118”},{t:“r”,l:“Fire Dept”,v:“115”}],
+checkout:[{t:“r”,l:“Time”,v:“By 11:00 AM”},{t:“i”,v:“Take out trash”},{t:“i”,v:“Wash dishes”},{t:“i”,v:“Keys on table”},{t:“i”,v:“Lights and AC off”},{t:“i”,v:“Close doors and windows”}],
+contacts:[{t:“r”,l:“Host”,v:“Mendoza”},{t:“c”,l:“Phone”,v:“389 282 6301”},{t:“c”,l:“WhatsApp”,v:“389 282 6301”},{t:“a”,l:“Send WhatsApp message”,u:“https://wa.me/393892826301”}]
+}}
+};
+var lang=‘it’;
+function init(){
+var lc=document.getElementById(‘langs’);
+lc.innerHTML=’’;
+LN.forEach(function(l){
+var b=document.createElement(‘button’);
+b.className=‘lbtn’+(l.c===lang?’ on’:’’);
+b.textContent=l.f;
+b.setAttribute(‘data-l’,l.c);
+b.onclick=function(){lang=this.getAttribute(‘data-l’);closeM();init();};
+lc.appendChild(b);
+});
+var d=D[lang]||D[‘it’];
+document.getElementById(‘sub’).textContent=d.sub;
+document.getElementById(‘msg’).textContent=d.msg;
+var g=document.getElementById(‘grid’);
+g.innerHTML=’’;
+SK.forEach(function(k){
+var c=document.createElement(‘div’);
+c.className=‘card’;
+c.innerHTML=svg(k)+’<span>’+d.lb[k]+’</span>’;
+c.onclick=function(){openM(k);};
+g.appendChild(c);
+});
+}
+function openM(k){
+var d=D[lang]||D[‘it’];
+document.getElementById(‘mi’).innerHTML=svg(k);
+document.getElementById(‘mt’).textContent=d.lb[k];
+var items=d.ct[k]||[];
+var h=’’;
+items.forEach(function(x){
+if(x.t===‘p’) h+=’<div class="txt">’+x.v+’</div>’;
+else if(x.t===‘r’) h+=’<div class="row"><span class="rlbl">’+x.l+’</span><span class="rval">’+x.v+’</span></div>’;
+else if(x.t===‘c’) h+=’<div class="row"><span class="rlbl">’+x.l+’</span><span class="rval cpbtn" onclick="cp(\''+x.v+'\')">’+x.v+’ [copia]</span></div>’;
+else if(x.t===‘i’) h+=’<div class="item">- ‘+x.v+’</div>’;
+else if(x.t===‘a’) h+=’<a class="cta" href="'+x.u+'" target="_blank">’+x.l+’</a>’;
+});
+document.getElementById(‘mb’).innerHTML=h;
+document.getElementById(‘ov’).className=‘overlay show’;
+document.getElementById(‘mo’).className=‘modal show’;
+document.body.style.overflow=‘hidden’;
+}
+function closeM(){
+document.getElementById(‘ov’).className=‘overlay’;
+document.getElementById(‘mo’).className=‘modal’;
+document.body.style.overflow=’’;
+}
+function cp(v){
+if(navigator.clipboard){
+navigator.clipboard.writeText(v);
+} else {
+var t=document.createElement(‘textarea’);
+t.value=v;
+document.body.appendChild(t);
+t.select();
+document.execCommand(‘copy’);
+document.body.removeChild(t);
+}
+var to=document.getElementById(‘toast’);
+to.textContent=D[lang].cp;
+to.className=‘toast show’;
+setTimeout(function(){to.className=‘toast’;},1500);
+}
+var sy=0;
+document.getElementById(‘mo’).addEventListener(‘touchstart’,function(e){sy=e.touches[0].clientY;},{passive:true});
+document.getElementById(‘mo’).addEventListener(‘touchend’,function(e){if(e.changedTouches[0].clientY-sy>80)closeM();});
+document.addEventListener(‘keydown’,function(e){if(e.key===‘Escape’)closeM();});
+init();
+</script>
+</body>
+</html>
+
